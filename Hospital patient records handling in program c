@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Patient {
+    int id;
+    char disease[50];
+    int room;
+};
+
+int main() {
+    struct Patient p[] = {
+        {101, "Fever", 12},
+        {102, "Asthma", 22},
+        {103, "Diabetes", 15},
+        {104, "Fracture", 30},
+        {105, "Heart Problem", 5}
+    };
+
+    int n = 5, input, found = 0;
+
+    printf("Enter Patient ID: ");
+    scanf("%d", &input);
+
+    for (int i = 0; i < n; i++) {
+        if (p[i].id == input) {
+            printf("\nPatient Found\n");
+            printf("Disease: %s\n", p[i].disease);
+            printf("Room Number: %d\n", p[i].room);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        printf("Patient not found in the hospital records.\n");
+    }
+
+    return 0;
+}
